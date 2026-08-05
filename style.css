@@ -1,0 +1,907 @@
+/* ===================================
+   ANO, TARA! v3
+   Clean Classroom Theme
+=================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+background:#EEF3FF;
+
+color:#1f2937;
+
+overflow-x:hidden;
+
+}
+
+/* ========================= */
+
+.screen{
+
+display:none;
+
+min-height:100vh;
+
+padding:50px;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+animation:fade .35s;
+
+}
+
+.screen.active{
+
+display:flex;
+
+}
+
+/* ========================= */
+
+.glass{
+
+width:min(1100px,95%);
+
+background:white;
+
+border-radius:28px;
+
+padding:40px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.08);
+
+}
+
+/* ========================= */
+
+.homeCard{
+
+text-align:center;
+
+}
+
+.homeCard h1{
+
+font-size:64px;
+
+color:#5B5FEF;
+
+margin-bottom:10px;
+
+}
+
+.homeCard h3{
+
+font-size:24px;
+
+margin-bottom:20px;
+
+}
+
+.homeCard p{
+
+font-size:20px;
+
+margin-bottom:35px;
+
+color:#666;
+
+}
+
+/* ========================= */
+
+.homeButtons{
+
+display:flex;
+
+gap:20px;
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+}
+
+button{
+
+background:#5B5FEF;
+
+color:white;
+
+border:none;
+
+padding:16px 28px;
+
+font-size:18px;
+
+font-weight:700;
+
+border-radius:16px;
+
+cursor:pointer;
+
+transition:.25s;
+
+}
+
+button:hover{
+
+transform:translateY(-4px);
+
+background:#474CE0;
+
+}
+
+/* ========================= */
+
+.loader{
+
+width:100%;
+
+height:14px;
+
+background:#ddd;
+
+border-radius:20px;
+
+overflow:hidden;
+
+margin-top:20px;
+
+}
+
+#loaderBar{
+
+width:0%;
+
+height:100%;
+
+background:#5B5FEF;
+
+}
+
+/* ========================= */
+
+.menuGrid{
+
+width:min(1200px,100%);
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:25px;
+
+margin-top:35px;
+
+}
+
+.menuCard{
+
+background:white;
+
+border-radius:24px;
+
+padding:40px;
+
+font-size:55px;
+
+border:2px solid transparent;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+transition:.25s;
+
+}
+
+.menuCard:hover{
+
+border-color:#5B5FEF;
+
+transform:translateY(-6px);
+
+}
+
+.menuCard h2{
+
+margin-top:18px;
+
+font-size:22px;
+
+color:#333;
+
+}
+
+/* ========================= */
+
+h1{
+
+font-size:52px;
+
+margin-bottom:15px;
+
+}
+
+h2{
+
+font-size:28px;
+
+}
+
+p{
+
+font-size:18px;
+
+}
+
+/* ========================= */
+
+.backButton{
+
+margin-top:30px;
+
+background:#64748B;
+
+}
+
+.backButton:hover{
+
+background:#475569;
+
+}
+
+/* ========================= */
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(15px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ===================================
+   WHEEL
+=================================== */
+
+.wheelWrapper{
+
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:25px;
+margin-top:30px;
+
+}
+
+#wheelCircle{
+
+width:380px;
+height:380px;
+
+border-radius:50%;
+
+background:
+conic-gradient(
+
+#FF6B6B 0deg 60deg,
+#FFD93D 60deg 120deg,
+#6BCB77 120deg 180deg,
+#4D96FF 180deg 240deg,
+#9D4EDD 240deg 300deg,
+#FF8FAB 300deg 360deg
+
+);
+
+border:12px solid white;
+
+box-shadow:0 15px 35px rgba(0,0,0,.15);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+transition:transform 4s cubic-bezier(.18,.89,.32,1);
+
+position:relative;
+
+}
+
+.wheelCenter{
+
+width:100px;
+height:100px;
+
+background:white;
+
+border-radius:50%;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:22px;
+font-weight:700;
+
+color:#444;
+
+box-shadow:0 5px 20px rgba(0,0,0,.15);
+
+}
+
+.wheelPointer{
+
+width:0;
+height:0;
+
+border-left:18px solid transparent;
+border-right:18px solid transparent;
+border-top:35px solid #E63946;
+
+margin-bottom:-15px;
+
+z-index:20;
+
+}
+
+/* ===================================
+   TREND CARDS
+=================================== */
+
+.trendGrid{
+
+width:min(1200px,100%);
+
+display:grid;
+
+grid-template-columns:
+repeat(2,1fr);
+
+gap:25px;
+
+margin-top:35px;
+
+}
+
+.trendCard{
+
+background:white;
+
+padding:30px;
+
+border-radius:20px;
+
+cursor:pointer;
+
+transition:.25s;
+
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+border:2px solid transparent;
+
+}
+
+.trendCard:hover{
+
+transform:translateY(-6px);
+
+border-color:#5B5FEF;
+
+}
+
+.trendCard h2{
+
+font-size:24px;
+
+}
+
+/* ===================================
+   CHALLENGE PAGE
+=================================== */
+
+.challengeLayout{
+
+display:grid;
+
+grid-template-columns:
+
+2fr 1fr;
+
+gap:35px;
+
+width:min(1400px,100%);
+
+margin-top:35px;
+
+}
+
+/* ===================================
+   VIDEO
+=================================== */
+
+.videoPanel{
+
+background:white;
+
+padding:20px;
+
+border-radius:20px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.videoPanel video{
+
+width:100%;
+
+aspect-ratio:16/9;
+
+background:black;
+
+border-radius:15px;
+
+object-fit:contain;
+
+}
+
+.uploadButton{
+
+display:inline-block;
+
+margin-top:18px;
+
+background:#5B5FEF;
+
+color:white;
+
+padding:14px 22px;
+
+border-radius:14px;
+
+cursor:pointer;
+
+font-weight:600;
+
+}
+
+/* ===================================
+   INSTRUCTIONS
+=================================== */
+
+.instructionPanel{
+
+background:white;
+
+padding:25px;
+
+border-radius:20px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+display:flex;
+
+flex-direction:column;
+
+gap:20px;
+
+}
+
+.instructionPanel textarea{
+
+width:100%;
+
+height:220px;
+
+padding:18px;
+
+border-radius:14px;
+
+border:2px solid #DDD;
+
+font-size:16px;
+
+resize:none;
+
+outline:none;
+
+}
+
+.instructionPanel textarea:focus{
+
+border-color:#5B5FEF;
+
+}
+
+/* ===================================
+   TIMER
+=================================== */
+
+.timerCircle{
+
+width:180px;
+
+height:180px;
+
+border-radius:50%;
+
+background:#5B5FEF;
+
+margin:auto;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+color:white;
+
+font-size:62px;
+
+font-weight:800;
+
+box-shadow:0 15px 30px rgba(91,95,239,.35);
+
+}
+
+.controls{
+
+display:flex;
+
+gap:15px;
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+}
+
+/* ===================================
+   SCOREBOARD
+=================================== */
+
+.scoreGrid{
+
+width:min(1200px,100%);
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:25px;
+
+margin-top:35px;
+
+}
+
+.team{
+
+background:white;
+
+padding:30px;
+
+border-radius:22px;
+
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+text-align:center;
+
+}
+
+.team h2{
+
+margin-bottom:15px;
+
+}
+
+.team h1{
+
+font-size:70px;
+
+color:#5B5FEF;
+
+margin-bottom:20px;
+
+}
+
+.scoreControls{
+
+display:flex;
+
+justify-content:center;
+
+gap:10px;
+
+}
+
+.scoreControls button{
+
+min-width:70px;
+
+}
+
+/* ===================================
+   WINNER
+=================================== */
+
+.winnerCard{
+
+background:white;
+
+padding:60px;
+
+border-radius:30px;
+
+text-align:center;
+
+box-shadow:0 20px 45px rgba(0,0,0,.12);
+
+max-width:700px;
+
+width:95%;
+
+}
+
+.trophy{
+
+font-size:100px;
+
+margin-bottom:15px;
+
+animation:bounce 2s infinite;
+
+}
+
+#winnerText{
+
+font-size:48px;
+
+color:#5B5FEF;
+
+margin-bottom:20px;
+
+}
+
+/* ===================================
+   SURPRISE
+=================================== */
+
+#surpriseResult{
+
+margin-top:30px;
+
+font-size:34px;
+
+font-weight:700;
+
+color:#5B5FEF;
+
+min-height:60px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+/* ===================================
+   FOOTER
+=================================== */
+
+footer{
+
+margin-top:40px;
+
+padding:25px;
+
+background:#ffffff;
+
+border-top:1px solid #ddd;
+
+text-align:center;
+
+color:#666;
+
+}
+
+.footerContent{
+
+max-width:1200px;
+
+margin:auto;
+
+display:flex;
+
+justify-content:space-between;
+
+flex-wrap:wrap;
+
+gap:10px;
+
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media(max-width:1000px){
+
+.challengeLayout{
+
+grid-template-columns:1fr;
+
+}
+
+.scoreGrid{
+
+grid-template-columns:1fr;
+
+}
+
+.menuGrid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+#wheelCircle{
+
+width:300px;
+
+height:300px;
+
+}
+
+}
+
+@media(max-width:700px){
+
+.screen{
+
+padding:25px;
+
+}
+
+.menuGrid{
+
+grid-template-columns:1fr;
+
+}
+
+.trendGrid{
+
+grid-template-columns:1fr;
+
+}
+
+.homeCard h1{
+
+font-size:42px;
+
+}
+
+h1{
+
+font-size:38px;
+
+}
+
+.timerCircle{
+
+width:130px;
+
+height:130px;
+
+font-size:42px;
+
+}
+
+button{
+
+width:100%;
+
+}
+
+.homeButtons,
+
+.controls,
+
+.scoreControls{
+
+flex-direction:column;
+
+}
+
+.footerContent{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+}
+
+/* ===================================
+   ANIMATIONS
+=================================== */
+
+@keyframes bounce{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+}
+
+button{
+
+transition:.25s ease;
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 8px 18px rgba(0,0,0,.15);
+
+}
+
+button:active{
+
+transform:scale(.97);
+
+}
+
+video{
+
+display:block;
+
+}
+
+textarea{
+
+font-family:'Poppins',sans-serif;
+
+}
+
