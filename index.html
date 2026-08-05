@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ANO, TARA! |  By Pangkat 4</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- =========================
+LOADING SCREEN
+========================= -->
+
+<section id="loading" class="screen active">
+
+<div class="glass">
+
+<h3>Pangkat 4</h3>
+
+<h1>ANO, TARA!</h1>
+
+<p>Interactive Classroom Energizer</p>
+
+<div class="loader">
+
+<div id="loaderBar"></div>
+
+</div>
+
+<p id="loadingText">Loading...</p>
+
+</div>
+
+</section>
+
+<!-- =========================
+HOME
+========================= -->
+
+<section id="home" class="screen">
+
+<div class="glass homeCard">
+
+<h1>ANO, TARA!</h1>
+
+<h3>Made By Lye</h3>
+
+<p>
+An interactive classroom game for students.
+</p>
+
+<div class="homeButtons">
+
+<button id="startBtn">
+
+🎮 START GAME
+
+</button>
+
+<button id="fullscreenBtn">
+
+🖥 FULLSCREEN
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =========================
+MAIN MENU
+========================= -->
+
+<section id="menu" class="screen">
+
+<h1>Main Menu</h1>
+
+<p>Select a classroom activity.</p>
+
+<div class="menuGrid">
+
+<button class="menuCard"
+data-screen="wheel">
+
+🎡
+
+<h2>Spin Wheel</h2>
+
+</button>
+
+<button class="menuCard"
+data-screen="trendMenu">
+
+🔥
+
+<h2>Pumili ng Trend</h2>
+
+</button>
+
+<button class="menuCard"
+data-screen="challenge"
+data-type="dance">
+
+💃
+
+<h2>Gayahin ang Sayaw</h2>
+
+</button>
+
+<button class="menuCard"
+data-screen="challenge"
+data-type="act">
+
+🎭
+
+<h2>Act This Scene</h2>
+
+</button>
+
+
+<button class="menuCard"
+data-screen="scoreboard">
+
+🏆
+
+<h2>Scoreboard</h2>
+
+</button>
+
+<button class="menuCard"
+data-screen="surprise">
+
+🎲
+
+<h2>Surprise</h2>
+
+</button>
+
+</div>
+
+</section>
+
+<!-- =========================
+SPIN WHEEL
+========================= -->
+
+<section id="wheel" class="screen">
+
+<h1>🎡 Spin the Wheel</h1>
+
+<div class="wheelWrapper">
+
+<div class="wheelPointer"></div>
+
+<div id="wheelCircle">
+
+<div class="wheelCenter">
+SPIN
+</div>
+
+</div>
+
+</div>
+
+<button id="spinWheel">
+
+SPIN NOW
+
+</button>
+
+<h2 id="wheelResult">
+
+Waiting for spin...
+
+</h2>
+
+<button class="backButton">
+
+⬅ Back to Menu
+
+</button>
+
+</section>
+
+<!-- =========================
+TREND MENU
+========================= -->
+
+<section id="trendMenu" class="screen">
+
+<h1>
+
+🔥 Pumili ng Trend
+
+</h1>
+
+<p>
+
+Choose one challenge.
+
+</p>
+
+<div class="trendGrid">
+
+<div class="trendCard"
+
+data-title="Pitik w/ Soft Moves"
+
+data-video="trend1.mp4"
+
+data-description="Copy the movements as accurately as possible before time runs out.">
+
+<h2>
+
+🤏 Pitik w/ Soft Moves
+
+</h2>
+
+</div>
+
+<div class="trendCard"
+
+data-title="Brazilian New 🙀"
+
+data-video="trend2.mp4"
+
+data-description="Perform the trend exactly like the video.">
+
+
+
+Brazzi 🇧🇷
+
+</h2>
+
+</div>
+
+<div class="trendCard"
+
+data-title="Gooooooooo!"
+
+data-video="trend4.mp4"
+
+data-description="The most accurate performance earns the point.">
+
+<h2>
+
+Tatlong Wife 💅🏼 
+
+</h2>
+
+</div>
+
+</div>
+
+<button class="backButton">
+
+⬅ Back to Menu
+
+</button>
+
+</section>
+
+<section id="challenge" class="screen">
+
+<h1 id="challengeTitle">
+Challenge
+</h1>
+
+<div class="challengeLayout">
+
+<div class="videoPanel">
+
+<video id="challengeVideo" controls>
+
+<source src="" type="video/mp4">
+
+</video>
+
+
+<label class="uploadButton">
+
+📹 Replace Video
+
+<input
+id="videoUpload"
+type="file"
+accept="video/*"
+hidden>
+
+</label>
+
+</div>
+
+
+<div class="instructionPanel">
+
+<h2>
+Instructions
+</h2>
+
+<textarea 
+id="challengeInstructions"
+placeholder="Challenge instructions...">
+</textarea>
+
+
+<div class="timerCircle">
+
+<span id="challengeTimer">
+20
+</span>
+
+</div>
+
+
+<div class="controls">
+
+<button id="startTimer">
+▶ Start
+</button>
+
+
+<button id="randomChallenge">
+🎲 Random
+</button>
+
+
+<button id="finishChallenge">
+✅ Finish
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<button class="backButton">
+⬅ Back
+</button>
+
+
+</section>
+
+<section id="scoreboard" class="screen">
+
+<h1>🏆 Scoreboard</h1>
+
+<div class="scoreGrid">
+
+<div class="team">
+
+<h2>🔴 Group 1</h2>
+
+<h1 id="score1">0</h1>
+
+<div class="scoreControls">
+
+<button class="addPoint" data-team="1">+1</button>
+
+<button class="minusPoint" data-team="1">-1</button>
+
+</div>
+
+</div>
+
+<div class="team">
+
+<h2>🔵 Group 2</h2>
+
+<h1 id="score2">0</h1>
+
+<div class="scoreControls">
+
+<button class="addPoint" data-team="2">+1</button>
+
+<button class="minusPoint" data-team="2">-1</button>
+
+</div>
+
+</div>
+
+<div class="team">
+
+<h2>🟢 Group 3</h2>
+
+<h1 id="score3">0</h1>
+
+<div class="scoreControls">
+
+<button class="addPoint" data-team="3">+1</button>
+
+<button class="minusPoint" data-team="3">-1</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="controls">
+
+<button id="resetScores">
+
+🔄 Reset Scores
+
+</button>
+
+<button id="showWinner">
+
+👑 Show Winner
+
+</button>
+
+</div>
+
+<button class="backButton">
+
+⬅ Back
+
+</button>
+
+</section>
+
+<!-- =========================================
+SURPRISE CHALLENGE
+========================================= -->
+
+<section id="surprise" class="screen">
+
+<h1>🎲 Surprise Challenge</h1>
+
+<p>Click the button below to receive a random challenge.</p>
+
+<button id="surpriseBtn">
+
+🎲 Generate Challenge
+
+</button>
+
+<div id="surpriseResult">
+
+Waiting...
+
+</div>
+
+<button class="backButton">
+
+⬅ Back
+
+</button>
+
+</section>
+
+<!-- =========================================
+WINNER
+========================================= -->
+
+<section id="winner" class="screen">
+
+<div class="winnerCard">
+
+<div class="trophy">
+
+🏆
+
+</div>
+
+<h1 id="winnerText">
+
+Group 1 Wins!
+
+</h1>
+
+<p>
+
+Congratulations!
+
+</p>
+
+<button id="playAgain">
+
+🏠 Return to Menu
+
+</button>
+
+</div>
+
+</section>
+
+<!-- =========================================
+FOOTER
+========================================= -->
+
+<footer>
+
+<div class="footerContent">
+
+<p>
+
+Developed by <strong>Lye</strong>
+
+</p>
+
+<p>
+
+© 2026 All Rights Reserved
+
+</p>
+
+<p>
+
+Github.INTP
+
+</p>
+
+</div>
+
+</footer>
+
+<!-- =========================================
+BACKGROUND MUSIC
+(Optional)
+========================================= -->
+
+<audio id="bgMusic" loop>
+
+<source
+src="assets/music/ano-tara.mp3"
+type="audio/mpeg">
+
+</audio>
+
+<!-- =========================================
+SCRIPT
+========================================= -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
